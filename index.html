@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ifeanyi Bright — Backend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0F1410;
+    --bg-raised: #161D17;
+    --paper: #F5F2EA;
+    --paper-dim: #C9C6BC;
+    --green: #4A7C59;
+    --green-bright: #6FA87E;
+    --terracotta: #C97B4A;
+    --sage: #8A9A8E;
+    --border: #2A332B;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--paper);
+    font-family: var(--sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(15, 20, 16, 0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 64px;
+  }
+  .nav-mark {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--green-bright);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green-bright);
+    box-shadow: 0 0 8px var(--green-bright);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--sage);
+  }
+  .nav-links a:hover { color: var(--paper); }
+
+  /* ---------- HERO ---------- */
+  header.hero {
+    padding: 120px 0 90px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--green-bright);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 18px;
+    height: 1px;
+    background: var(--green-bright);
+  }
+  h1 {
+    font-family: var(--mono);
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--paper);
+    max-width: 720px;
+  }
+  h1 .accent { color: var(--terracotta); }
+  .terminal-line {
+    margin-top: 28px;
+    font-family: var(--mono);
+    font-size: 15px;
+    color: var(--sage);
+    min-height: 24px;
+  }
+  .terminal-line .caret {
+    display: inline-block;
+    width: 8px;
+    height: 16px;
+    background: var(--green-bright);
+    margin-left: 2px;
+    vertical-align: middle;
+    animation: blink 1s steps(2) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .hero-sub {
+    margin-top: 24px;
+    max-width: 560px;
+    color: var(--paper-dim);
+    font-size: 16px;
+  }
+
+  .hero-actions {
+    margin-top: 36px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 12px 20px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--paper);
+  }
+  .btn-primary:hover { background: var(--green-bright); }
+  .btn-ghost { color: var(--paper-dim); }
+  .btn-ghost:hover { border-color: var(--sage); color: var(--paper); }
+
+  /* ---------- SECTION LABELS ---------- */
+  .section { padding: 80px 0; border-bottom: 1px solid var(--border); }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--sage);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: var(--mono);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--paper);
+    margin-bottom: 40px;
+  }
+
+  /* ---------- STACK ---------- */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .stack-item {
+    background: var(--bg-raised);
+    padding: 20px 16px;
+  }
+  .stack-item .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--sage);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .stack-item .value {
+    margin-top: 6px;
+    font-size: 15px;
+    color: var(--paper);
+    font-weight: 500;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .project-card {
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+    margin-bottom: 20px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .project-card:hover {
+    border-color: var(--green);
+    transform: translateY(-2px);
+  }
+  .project-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .project-name {
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--paper);
+  }
+  .project-status {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 100px;
+    border: 1px solid var(--green);
+    color: var(--green-bright);
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .project-route {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--terracotta);
+    margin-top: 6px;
+  }
+  .project-desc {
+    margin-top: 14px;
+    color: var(--paper-dim);
+    font-size: 15px;
+    max-width: 640px;
+  }
+  .project-tags {
+    margin-top: 18px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--sage);
+  }
+  .project-link {
+    margin-top: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--green-bright);
+  }
+  .project-link:hover { color: var(--paper); }
+
+  /* ---------- ABOUT ---------- */
+  .about-text {
+    max-width: 640px;
+    color: var(--paper-dim);
+    font-size: 16px;
+  }
+  .about-text p + p { margin-top: 16px; }
+  .about-text strong { color: var(--paper); font-weight: 600; }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer {
+    padding: 70px 0 50px;
+  }
+  .contact-title {
+    font-family: var(--mono);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--paper);
+    max-width: 480px;
+  }
+  .contact-links {
+    margin-top: 28px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .footer-note {
+    margin-top: 60px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--sage);
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+  }
+
+  /* ---------- FOCUS / A11Y ---------- */
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--green-bright);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dot, .caret { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    header.hero { padding: 90px 0 60px; }
+    .section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-mark"><span class="dot"></span> ifeanyi.bright</div>
+    <div class="nav-links">
+      <a href="#work">work</a>
+      <a href="#stack">stack</a>
+      <a href="#about">about</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">backend developer / lagos, nigeria</div>
+    <h1>I build the parts of the app you never see — <span class="accent">and they don't go down.</span></h1>
+    <div class="terminal-line" id="terminalLine"><span class="caret"></span></div>
+    <p class="hero-sub">Java Spring Boot &amp; Python FastAPI developer focused on clean service architecture, MongoDB-backed APIs, and systems that hold up under real traffic.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#work">View projects →</a>
+      <a class="btn btn-ghost" href="https://github.com/IFEANYIBRIGHT" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="stack">
+  <div class="wrap">
+    <div class="section-label">// stack</div>
+    <div class="section-title">What I build with</div>
+    <div class="stack-grid">
+      <div class="stack-item"><div class="label">Languages</div><div class="value">Java, Python</div></div>
+      <div class="stack-item"><div class="label">Frameworks</div><div class="value">Spring Boot, FastAPI</div></div>
+      <div class="stack-item"><div class="label">Database</div><div class="value">MongoDB</div></div>
+      <div class="stack-item"><div class="label">Architecture</div><div class="value">Microservices, REST</div></div>
+      <div class="stack-item"><div class="label">Tools</div><div class="value">Git, PyCharm, Linux</div></div>
+      <div class="stack-item"><div class="label">Testing</div><div class="value">JUnit 5</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-label">// selected work</div>
+    <div class="section-title">Things I've shipped</div>
+
+    <div class="project-card">
+      <div class="project-head">
+        <div class="project-name">RideX</div>
+        <div class="project-status">in development</div>
+      </div>
+      <div class="project-route">POST /ride-hailing/microservices</div>
+      <p class="project-desc">A ride-hailing platform split across six independent microservices, communicating over HTTP with a lightweight HTML/CSS/JS frontend. Handles the kind of problems real ride apps deal with — service-to-service calls, async data flow, and keeping each piece small enough to reason about.</p>
+      <div class="project-tags">
+        <span class="tag">Python</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">MongoDB</span>
+        <span class="tag">httpx</span>
+        <span class="tag">Microservices</span>
+      </div>
+      <a class="project-link" href="https://github.com/IFEANYIBRIGHT" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-head">
+        <div class="project-name">Hotel Management System</div>
+        <div class="project-status">complete</div>
+      </div>
+      <div class="project-route">GET /bookings · /rooms · /guests</div>
+      <p class="project-desc">A layered Spring Boot application backed by MongoDB for managing hotel bookings, rooms, and guests — built around clean separation of concerns between controllers, services, and data layers.</p>
+      <div class="project-tags">
+        <span class="tag">Java</span>
+        <span class="tag">Spring Boot</span>
+        <span class="tag">MongoDB</span>
+      </div>
+      <a class="project-link" href="https://github.com/IFEANYIBRIGHT" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-head">
+        <div class="project-name">Gate Pass System</div>
+        <div class="project-status">complete</div>
+      </div>
+      <div class="project-route">POST /passes · /visitors</div>
+      <p class="project-desc">A visitor and gate-pass management tool designed from the ground up — use case diagrams, class design, and a clean DTO/model split, with Pydantic handling validation at the boundary.</p>
+      <div class="project-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Pydantic</span>
+        <span class="tag">OOP Design</span>
+      </div>
+      <a class="project-link" href="https://github.com/IFEANYIBRIGHT" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-head">
+        <div class="project-name">Lumenpulse</div>
+        <div class="project-status">contributor</div>
+      </div>
+      <div class="project-route">contrib /apps/web</div>
+      <p class="project-desc">Open-source contributor to a Web3 monorepo built with Next.js and TypeScript, managed with Turborepo and pnpm — getting hands-on with how larger, multi-package codebases are structured and maintained.</p>
+      <div class="project-tags">
+        <span class="tag">Next.js</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">Turborepo</span>
+        <span class="tag">Web3</span>
+      </div>
+      <a class="project-link" href="https://github.com/IFEANYIBRIGHT" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="section-label">// about</div>
+    <div class="section-title">A bit more context</div>
+    <div class="about-text">
+      <p>I'm a backend developer and student at <strong>Semicolon Africa</strong> in Lagos, Nigeria, where I work mainly with <strong>Java Spring Boot</strong> and <strong>Python FastAPI</strong>, using MongoDB as my go-to database.</p>
+      <p>Right now I'm deep in building <strong>RideX</strong> end-to-end while studying Java from the Deitel textbook and getting into the math side of <strong>AI/ML</strong> — linear algebra, probability, and the NumPy/Pandas toolchain. I like understanding systems from the ground up rather than just gluing libraries together.</p>
+      <p>I'm hardworking, easy to work with, and genuinely enjoy collaborating — I'd rather ask a clear question early than guess and rework later.</p>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="section-label">// contact</div>
+    <div class="contact-title">Open to backend &amp; software engineering roles — let's talk.</div>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:youremail@example.com">Email me</a>
+      <a class="btn btn-ghost" href="https://github.com/IFEANYIBRIGHT" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn btn-ghost" href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="footer-note">$ status: available_for_hire · last_deployed: 2026</div>
+  </div>
+</footer>
+
+<script>
+  const line = document.getElementById('terminalLine');
+  const text = "$ whoami → backend developer who ships and debugs in the same breath";
+  let i = 0;
+  function type() {
+    if (i <= text.length) {
+      line.innerHTML = text.slice(0, i) + '<span class="caret"></span>';
+      i++;
+      setTimeout(type, 28);
+    }
+  }
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    type();
+  } else {
+    line.innerHTML = text;
+  }
+</script>
+
+</body>
+</html>
