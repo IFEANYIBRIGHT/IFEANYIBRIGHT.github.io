@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ifeanyi Bright | Full stack Software Engineer</title>
+<meta name="description" content="Ifeanyi Bright is a backend and full stack engineer in Lagos, Nigeria, and CTO of GridCircle. Projects: RentFlow and RideIn.">
+<style>
+  /* ===== COLORS: change these to match your old palette ===== */
+  :root{
+    --bg:#0d1117;
+    --panel:#161b22;
+    --line:#263041;
+    --ink:#e6edf3;
+    --muted:#8b98a9;
+    --accent:#4f9ddb;      /* resume navy lifted for dark background */
+    --accent-deep:#1f4e79; /* resume navy */
+    --ok:#3fb950;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+  nav{position:sticky;top:0;z-index:5;background:rgba(13,17,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+  nav .logo{font-weight:700;color:var(--ink)}
+  nav ul{display:flex;gap:22px;list-style:none}
+  nav ul a{color:var(--muted);font-size:14px}
+  nav ul a:hover{color:var(--ink);text-decoration:none}
+
+  .hero{padding:72px 0 56px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+  .who{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .who img{width:56px;height:56px;border-radius:50%;border:2px solid var(--accent-deep)}
+  .who small{color:var(--muted);display:block;font-size:13px}
+  h1{font-size:clamp(28px,4.6vw,42px);line-height:1.15;margin-bottom:16px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lead{color:var(--muted);margin-bottom:22px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+  .btn{display:inline-block;padding:10px 18px;border-radius:8px;font-weight:600;font-size:14px;border:1px solid var(--accent-deep)}
+  .btn.primary{background:var(--accent-deep);color:#fff}
+  .btn.primary:hover{background:#27639b;text-decoration:none}
+  .btn.ghost{color:var(--ink)}
+  .btn.ghost:hover{background:var(--panel);text-decoration:none}
+  .tags{display:flex;gap:8px;flex-wrap:wrap}
+  .tag{font-size:12px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+
+  .snap{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 24px 10px}
+  .snap-head{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);padding:18px 0 12px;border-bottom:1px solid var(--line)}
+  .snap dl{display:grid}
+  .snap dl>div{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .snap dl>div:last-child{border-bottom:0}
+  .snap dt{color:var(--muted);font-size:13px}
+  .snap dd{font-size:15px}
+
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  .eyebrow{color:var(--accent);font-size:13px;margin-bottom:6px}
+  h2{font-size:28px;margin-bottom:10px}
+  .sub{color:var(--muted);max-width:640px;margin-bottom:28px}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:12px}
+  .card:hover{border-color:var(--accent-deep)}
+  .card header{display:flex;justify-content:space-between;align-items:center}
+  .card h3{font-size:20px}
+  .live{font-size:12px;color:var(--ok);display:flex;align-items:center;gap:6px}
+  .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+  .card p{color:var(--muted);font-size:15px}
+  .card ul{list-style:none;display:grid;gap:6px;font-size:14px;color:var(--ink)}
+  .card ul li::before{content:"> ";color:var(--accent)}
+  .card .links{margin-top:auto;display:flex;gap:16px;font-size:14px;font-weight:600}
+
+  .gc{display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
+  .gc .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .gc p+p{margin-top:12px}
+  .gc .panel h3{font-size:15px;margin-bottom:12px;color:var(--accent)}
+  .gc .panel dl{display:grid;gap:12px;font-size:14px}
+  .gc dt{color:var(--muted);font-size:12px}
+  .gc dd{color:var(--ink)}
+
+  .about p{max-width:720px;color:var(--muted)}
+  .about p+p{margin-top:14px}
+  .about strong{color:var(--ink)}
+  .stack{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+
+  .contact{text-align:center}
+  .contact p{color:var(--muted);margin:0 auto 22px;max-width:560px}
+  .contact .btns{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px;text-align:center}
+
+  @media (max-width:780px){
+    .hero,.gc,.grid{grid-template-columns:1fr}
+    nav ul{gap:14px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Ifeanyi Bright</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#gridcircle">GridCircle</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <div class="who">
+          <img src="https://github.com/IFEANYIBRIGHT.png" alt="Ifeanyi Bright">
+          <div><strong>Ifeanyi Bright</strong><small>Lagos, Nigeria &middot; Full stack Software Engineer</small></div>
+        </div>
+        <h1>I build backend systems and full stack platforms that <em>hold up in production</em>.</h1>
+        <p class="lead">Backend engineer with about five years of experience across Python and FastAPI, Java and Spring Boot, Node.js, Go and C#. I design service boundaries, integrate payments, debug production issues and build the tests that let changes ship with confidence. I am also CTO of GridCircle.</p>
+        <div class="btns">
+          <a class="btn primary" href="#work">View work</a>
+          <a class="btn ghost" href="#contact">Contact</a>
+        </div>
+        <div class="tags">
+          <span class="tag">Semicolon Africa</span>
+          <span class="tag">GridCircle</span>
+          <span class="tag">Stellar Wave</span>
+          <span class="tag">Open source</span>
+        </div>
+      </div>
+
+      <aside class="snap">
+        <div class="snap-head">At a glance</div>
+        <dl>
+          <div><dt>Role</dt><dd>Backend and Full stack Engineer</dd></div>
+          <div><dt>Currently</dt><dd>CTO at <a href="https://www.gridcircle.ng" target="_blank" rel="noopener">GridCircle</a></dd></div>
+          <div><dt>Live products</dt><dd><a href="https://www.ridein.ng" target="_blank" rel="noopener">RideIn</a> &middot; <a href="https://rent-as-a-service.vercel.app" target="_blank" rel="noopener">RentFlow</a></dd></div>
+          <div><dt>Core stack</dt><dd>Python, FastAPI, Java, Spring Boot, Node.js, Go, MongoDB, React</dd></div>
+          <div><dt>Experience</dt><dd>About 5 years</dd></div>
+          <div><dt>Based in</dt><dd>Lagos, Nigeria</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="eyebrow">Work</div>
+      <h2>Selected projects</h2>
+      <p class="sub">Two products running in production, with the live links below.</p>
+
+      <div class="grid">
+        <article class="card">
+          <header><h3>RideIn</h3><span class="live">Live</span></header>
+          <p>A ride platform that is live and running. I own the backend on a team of four, working daily with a frontend developer, a DevOps engineer and a project manager.</p>
+          <ul>
+            <li>Backend design and delivery from API to production</li>
+            <li>Production debugging across API, data and deployment</li>
+            <li>Stable API contracts while features keep shipping</li>
+          </ul>
+          <div class="links"><a href="https://www.ridein.ng" target="_blank" rel="noopener">Visit ridein.ng &rarr;</a></div>
+        </article>
+
+        <article class="card">
+          <header><h3>RentFlow</h3><span class="live">Live</span></header>
+          <p>Rent as a service, with portals for landlords, tenants and caretakers. Built solo as three FastAPI and MongoDB microservices with a React and Vite frontend.</p>
+          <ul>
+            <li>Landlord service owns payments and tenant management</li>
+            <li>Nomba virtual accounts and webhook handling</li>
+            <li>Role based access control and async test setup</li>
+          </ul>
+          <div class="links"><a href="https://rent-as-a-service.vercel.app" target="_blank" rel="noopener">Visit live app &rarr;</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="gridcircle">
+    <div class="wrap">
+      <div class="eyebrow">The studio</div>
+      <h2>GridCircle</h2>
+      <p class="sub">Digital products that move work forward.</p>
+
+      <div class="gc">
+        <div>
+          <p>GridCircle is a product studio I help run as Chief Technology Officer. We design and develop reliable web applications, business platforms and digital experiences for modern teams, from the first idea to a product people can use.</p>
+          <p>My part is the technical side: choosing the architecture, owning the backend, and making sure what we ship is built to work, scale and last. The studio was founded by Faith Oluchi Dike, and I work alongside the team to deliver client projects.</p>
+          <div class="btns" style="margin-top:22px">
+            <a class="btn primary" href="https://www.gridcircle.ng" target="_blank" rel="noopener">Visit gridcircle.ng</a>
+            <a class="btn ghost" href="https://www.gridcircle.ng/about" target="_blank" rel="noopener">Meet the team</a>
+          </div>
+        </div>
+        <aside class="panel">
+          <h3>At a glance</h3>
+          <dl>
+            <div><dt>What we build</dt><dd>Web applications, business platforms, digital experiences</dd></div>
+            <div><dt>My role</dt><dd>Chief Technology Officer (CTO)</dd></div>
+            <div><dt>Focus</dt><dd>Reliable products that work, scale and last</dd></div>
+            <div><dt>Website</dt><dd><a href="https://www.gridcircle.ng" target="_blank" rel="noopener">gridcircle.ng</a></dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <div class="eyebrow">About</div>
+      <h2>About</h2>
+      <p>I trained as a software engineer through <strong>Semicolon Africa</strong>, starting with a Java and Spring Boot foundation and moving into Python, Node.js, Go and C#. Since then I have shipped production systems as a solo engineer and as the backend lead on a team.</p>
+      <p>I care about services that stay up, tests that catch regressions before users do, and code that other engineers can read and review. I also contribute to open source, including work on Stellar based tooling through the Stellar Wave program.</p>
+      <div class="stack">
+        <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Java</span><span class="tag">Spring Boot</span>
+        <span class="tag">Node.js</span><span class="tag">Go</span><span class="tag">C#</span><span class="tag">MongoDB</span>
+        <span class="tag">SQL</span><span class="tag">React</span><span class="tag">Vite</span><span class="tag">Redux Toolkit</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="eyebrow">Contact</div>
+      <h2>Let's talk</h2>
+      <p>I am open to backend and full stack roles, and to building products with teams that care about quality.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:brightifeanyi799@gmail.com">brightifeanyi799@gmail.com</a>
+        <a class="btn ghost" href="https://github.com/IFEANYIBRIGHT" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="https://linkedin.com/in/ifeanyi-bright-558210342" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Ifeanyi Bright &middot; Lagos, Nigeria</div>
+</footer>
+
+</body>
+</html>
